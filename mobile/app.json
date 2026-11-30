@@ -1,0 +1,77 @@
+{
+  "expo": {
+    "name": "SpendWise",
+    "slug": "spendwise-mobile",
+    "scheme": "spendwise",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon-light.png",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "icon": {
+        "light": "./assets/icon-light.png",
+        "dark": "./assets/icon.png"
+      },
+      "supportsTablet": true,
+      "bundleIdentifier": "com.ryfobiosei.spendwise",
+      "appleTeamId": "69A5XB665V",
+      "infoPlist": {
+        "NSCameraUsageDescription": "Photograph receipts to prepare expenses in SpendWise.",
+        "NSPhotoLibraryUsageDescription": "Choose receipt photos to prepare expenses in SpendWise.",
+        "ITSAppUsesNonExemptEncryption": false
+      }
+    },
+    "android": {
+      "userInterfaceStyle": "automatic",
+      "package": "com.spendwise.app",
+      "adaptiveIcon": {
+        "backgroundColor": "#033a2e",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      },
+      "versionCode": 3
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-sqlite",
+      "expo-system-ui",
+      "expo-web-browser",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Choose receipt photos to prepare expenses in SpendWise.",
+          "cameraPermission": "Photograph receipts to prepare expenses in SpendWise.",
+          "microphonePermission": false
+        }
+      ],
+      "expo-document-picker",
+      [
+        "expo-notifications",
+        {
+          "enableRemoteNotifications": false
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#033a2e",
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 168,
+          "resizeMode": "contain"
+        }
+      ],
+      "./plugins/withStandaloneIosRun.cjs",
+      "./plugins/withAndroidMaterial.cjs",
+      "@react-native-community/datetimepicker"
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "b3de27ca-725a-42da-8e3f-668c7bedc28f"
+      }
+    },
+    "owner": "ryfobiosei"
+  }
+}

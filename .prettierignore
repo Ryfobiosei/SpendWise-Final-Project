@@ -1,0 +1,17 @@
+node_modules/
+**/node_modules/
+dist/
+**/dist/
+mobile/ios/
+mobile/android/
+**/.expo/
+**/.venv/
+**/__pycache__/
+**/build/
+**/coverage/
+**/package-lock.json
+supabase/.temp/
+supabase/.branches/
+.env*
+**/.env*
+mobile/src/components/ui/icons/iconAssets.js

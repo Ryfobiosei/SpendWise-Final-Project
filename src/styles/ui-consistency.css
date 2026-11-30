@@ -1,0 +1,235 @@
+/* Shared web primitives: screen-specific layout stays in each feature. */
+.workspace-content {
+  min-width: 0;
+}
+.workspace-content :is(h1, h2, h3, h4) {
+  text-wrap: balance;
+}
+.workspace-content :is(input, select, textarea) {
+  max-width: 100%;
+  min-width: 0;
+}
+.workspace-content :is(.button, .icon-button, .row-action) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  text-align: center;
+  line-height: 1.35;
+}
+.workspace-content .button {
+  min-height: 44px;
+  white-space: normal;
+}
+.workspace-content
+  :is(
+    .transaction-form-heading,
+    .category-form-heading,
+    .budget-form-heading,
+    .settings-card-heading,
+    .capture-intro
+  ) {
+  align-items: flex-start;
+  gap: 16px;
+}
+.workspace-content
+  :is(.transaction-form-heading, .category-form-heading, .budget-form-heading, .capture-intro)
+  > :first-child {
+  min-width: 0;
+}
+.workspace-content
+  :is(.transaction-form-heading, .category-form-heading, .budget-form-heading, .capture-intro)
+  > .icon-button {
+  flex: 0 0 40px;
+  min-height: 40px;
+}
+.workspace-content
+  :is(
+    .money-card,
+    .money-panel,
+    .analytics-card,
+    .settings-card,
+    .goal-list-card,
+    .budget-list-card
+  ) {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.workspace-content :is(input[type='date'], input[type='month']) {
+  min-height: 44px;
+}
+.workspace-content :is(strong, td) {
+  font-variant-numeric: tabular-nums;
+}
+.workspace-content button:disabled {
+  opacity: 0.55;
+}
+.workspace-skeleton {
+  width: 100%;
+  min-width: 0;
+  padding: 24px 0;
+  display: grid;
+  gap: 16px;
+}
+.skeleton-label {
+  color: var(--ink-muted);
+  font-size: 13px;
+}
+.skeleton-metrics {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 180px), 1fr));
+  gap: 16px;
+}
+.skeleton-card {
+  display: grid;
+  gap: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: var(--white);
+}
+.skeleton-bar {
+  display: block;
+  height: 14px;
+  width: 100%;
+  border-radius: 6px;
+  background: linear-gradient(
+    100deg,
+    var(--surface-soft) 20%,
+    var(--line) 50%,
+    var(--surface-soft) 80%
+  );
+  background-size: 220% 100%;
+  animation: skeleton-shimmer 1.7s ease-in-out infinite;
+}
+.skeleton-short {
+  width: 48%;
+}
+.skeleton-value {
+  width: 70%;
+  height: 32px;
+}
+.skeleton-list {
+  gap: 24px;
+}
+.skeleton-list .skeleton-bar:last-child {
+  width: 65%;
+}
+@keyframes skeleton-shimmer {
+  to {
+    background-position: -220% 0;
+  }
+}
+@media (max-width: 600px) {
+  .workspace-content .button {
+    min-height: 44px;
+  }
+  .workspace-content .row-action {
+    min-height: 40px;
+  }
+  .skeleton-card {
+    padding: 18px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+  }
+  .skeleton-bar {
+    animation: none;
+  }
+}
+
+/* The reminder belongs to the shell and must not depend on a lazy page stylesheet. */
+.workspace-main .capture-reminder {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin: 22px 0 0;
+  padding: 18px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--mint);
+  color: var(--forest);
+}
+.workspace-main .capture-reminder p {
+  margin: 6px 0 0;
+  font-size: 12px;
+  line-height: 1.7;
+}
+.workspace-main .capture-reminder .capture-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  flex-shrink: 1;
+}
+.workspace-main .capture-reminder :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  color: var(--forest);
+  background: var(--white);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .workspace-main .capture-reminder .capture-actions {
+    width: 100%;
+  }
+  .workspace-main .capture-reminder :is(button, a) {
+    flex: 1 1 120px;
+  }
+}
+
+/* Keep the overview actions inside the page as their labels wrap. */
+.premium-workspace .dashboard-heading-actions {
+  flex-wrap: wrap;
+  min-width: 0;
+  max-width: 100%;
+}
+@media (max-width: 760px) {
+  .premium-workspace .dashboard-heading-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: end;
+  }
+  .premium-workspace .dashboard-heading-actions > .button,
+  .premium-workspace .dashboard-heading-actions .filter-field {
+    width: 100%;
+    min-width: 0;
+  }
+  .premium-workspace .dashboard-heading-actions input {
+    width: 100%;
+  }
+}
+@media (max-width: 420px) {
+  .premium-workspace .dashboard-heading-actions {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+.premium-workspace .dashboard-heading {
+  flex-wrap: wrap;
+}
+.premium-workspace .dashboard-heading > :first-child {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+.premium-workspace .dashboard-heading-actions {
+  flex: 1 1 600px;
+  justify-content: flex-end;
+}
+@media (max-width: 900px) {
+  .premium-workspace .dashboard-heading > :first-child,
+  .premium-workspace .dashboard-heading-actions {
+    flex: 0 0 100%;
+  }
+}

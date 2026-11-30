@@ -1,0 +1,305 @@
+.spending-outlook {
+  margin: 20px 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--white);
+}
+
+.spending-outlook-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 21px 22px 17px;
+}
+.spending-outlook-heading .eyebrow {
+  color: var(--forest);
+  font-size: 9px;
+}
+.spending-outlook-heading h2 {
+  margin: 7px 0 0;
+  font-family: var(--heading-font);
+  font-size: 20px;
+  letter-spacing: -0.7px;
+}
+.spending-outlook-heading > div > p:last-child {
+  margin: 6px 0 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.6;
+}
+.spending-outlook a {
+  color: var(--forest);
+  font-size: 11px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.spending-outlook a:hover {
+  text-decoration: underline;
+}
+.spending-outlook-heading > a {
+  flex-shrink: 0;
+}
+.spending-outlook-empty {
+  display: grid;
+  justify-items: center;
+  gap: 8px;
+  padding: 20px 22px 27px;
+  text-align: center;
+}
+.spending-outlook-empty > strong {
+  font-size: 13px;
+}
+.spending-outlook-empty p {
+  max-width: 450px;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 11px;
+  line-height: 1.7;
+}
+.spending-outlook-empty .row-action {
+  color: var(--forest);
+  font-size: 11px;
+}
+.spending-outlook-status {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  margin: 0 22px 5px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink-muted);
+  background: var(--paper);
+}
+.spending-outlook-status p {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.6;
+}
+.spending-outlook-status-dot {
+  flex: 0 0 6px;
+  width: 6px;
+  height: 6px;
+  margin-top: 5px;
+  border-radius: 50%;
+  background: var(--forest);
+}
+.spending-outlook-status.has-warning .spending-outlook-status-dot {
+  background: #b57b2c;
+}
+.spending-outlook-list {
+  margin: 0;
+  padding: 0 22px;
+  list-style: none;
+}
+.spending-outlook-category {
+  padding: 19px 0;
+  border-bottom: 1px solid var(--line);
+}
+.spending-outlook-category:last-child {
+  border-bottom: 0;
+}
+.spending-outlook-category-heading {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+.spending-outlook-category-heading h3 {
+  overflow-wrap: anywhere;
+  margin: 0;
+  font-size: 13px;
+}
+.spending-outlook-method {
+  display: block;
+  margin-top: 5px;
+  color: var(--ink-muted);
+  font-size: 9px;
+}
+.spending-outlook-risk {
+  flex-shrink: 0;
+  max-width: 48%;
+  padding: 5px 8px;
+  border-radius: 5px;
+  color: var(--ink-muted);
+  background: var(--paper);
+  font-size: 9px;
+  font-weight: 700;
+  text-align: right;
+}
+.risk-at-risk .spending-outlook-risk {
+  color: #8b5c22;
+  background: #fff3dd;
+}
+.risk-over-budget .spending-outlook-risk {
+  color: #a24a40;
+  background: #fff0ec;
+}
+.risk-within-budget .spending-outlook-risk {
+  color: var(--forest);
+  background: var(--mint);
+}
+.spending-outlook-values {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr 1fr;
+  gap: 16px;
+  margin-top: 17px;
+}
+.spending-outlook-values > div {
+  display: grid;
+  align-content: start;
+  gap: 6px;
+  min-width: 0;
+}
+.spending-outlook-values > div > span {
+  color: var(--ink-muted);
+  font-size: 9px;
+  line-height: 1.5;
+}
+.spending-outlook-values strong {
+  overflow-wrap: anywhere;
+  font-family: var(--heading-font);
+  font-size: 16px;
+  letter-spacing: -0.4px;
+}
+.spending-outlook-values small {
+  color: var(--ink-muted);
+  font-size: 9px;
+  line-height: 1.6;
+}
+.spending-outlook-target strong {
+  color: var(--forest);
+}
+.spending-outlook-track {
+  height: 5px;
+  overflow: hidden;
+  margin-top: 16px;
+  border-radius: 5px;
+  background: var(--line);
+}
+.spending-outlook-track > span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--forest);
+}
+.risk-at-risk .spending-outlook-track > span {
+  background: #c29851;
+}
+.risk-over-budget .spending-outlook-track > span {
+  background: #c46c5f;
+}
+.spending-outlook-warning {
+  margin: 10px 0 0;
+  color: #926535;
+  font-size: 10px;
+  line-height: 1.7;
+}
+.risk-over-budget .spending-outlook-warning {
+  color: #a2574a;
+}
+.spending-outlook-more {
+  display: block;
+  padding: 0 22px 16px;
+}
+.spending-outlook-footnote {
+  padding: 12px 22px 17px;
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+}
+.spending-outlook-footnote p {
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 9px;
+  line-height: 1.8;
+}
+.spending-outlook-footnote details {
+  margin-top: 8px;
+  color: var(--ink-muted);
+  font-size: 10px;
+}
+.spending-outlook-footnote summary {
+  width: fit-content;
+  color: var(--forest);
+  cursor: pointer;
+}
+.spending-outlook-footnote details p {
+  max-width: 790px;
+  margin: 8px 0;
+}
+.spending-outlook-footnote details a {
+  font-size: 10px;
+}
+:root[data-theme='dark'] .risk-at-risk .spending-outlook-risk {
+  color: #e6c28b;
+  background: #443925;
+}
+:root[data-theme='dark'] .risk-over-budget .spending-outlook-risk {
+  color: #edb1a4;
+  background: #432d29;
+}
+:root[data-theme='dark'] .spending-outlook-warning {
+  color: #ddbb84;
+}
+:root[data-theme='dark'] .risk-over-budget .spending-outlook-warning {
+  color: #e5ac9f;
+}
+
+@media (max-width: 620px) {
+  .spending-outlook-heading {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 10px;
+    padding: 17px 16px 14px;
+  }
+  .spending-outlook-heading h2 {
+    font-size: 18px;
+  }
+  .spending-outlook-status {
+    margin-right: 16px;
+    margin-left: 16px;
+  }
+  .spending-outlook-list {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .spending-outlook-category {
+    padding: 17px 0;
+  }
+  .spending-outlook-category-heading {
+    gap: 8px;
+  }
+  .spending-outlook-values {
+    grid-template-columns: 1fr 1fr;
+    gap: 15px 12px;
+  }
+  .spending-outlook-values strong {
+    font-size: 15px;
+  }
+  .spending-outlook-values .spending-outlook-target {
+    grid-column: 1 / -1;
+    grid-template-columns: 1fr auto;
+    column-gap: 12px;
+    padding-top: 10px;
+    border-top: 1px solid var(--line);
+  }
+  .spending-outlook-target > strong {
+    grid-column: 2;
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+  .spending-outlook-values .spending-outlook-target > small {
+    grid-column: 1;
+  }
+  .spending-outlook-footnote {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+  .spending-outlook-more {
+    padding-right: 16px;
+    padding-left: 16px;
+  }
+}

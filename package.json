@@ -1,0 +1,47 @@
+{
+  "name": "spendwise",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "engines": {
+    "node": "^20.19.0 || >=22.12.0"
+  },
+  "scripts": {
+    "dev": "vite",
+    "dev:local-ai": "node scripts/start-local-ai.mjs",
+    "build": "vite build",
+    "lint": "oxlint",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
+    "typecheck": "tsc --noEmit",
+    "check:repo": "node scripts/check-repository.mjs",
+    "test": "node --test shared/__tests__/*.test.js src/pages/auth/*.test.js supabase/functions/extract-expenses/handler.test.js",
+    "test:mobile": "npm --prefix mobile test",
+    "test:ml": "node scripts/run-ml-tests.mjs",
+    "build:mobile": "npm --prefix mobile run export:check",
+    "verify": "npm run check:repo && npm run format:check && npm run lint && npm run typecheck && npm test && npm run build",
+    "verify:all": "npm run verify && npm run test:mobile && npm run test:ml && npm run build:mobile",
+    "test:budgeting": "node --test shared/__tests__/predictiveBudgeting.test.js",
+    "test:finance": "node --test shared/__tests__/expenseCapture.test.js shared/__tests__/expenseCaptureService.test.js shared/__tests__/receiptAllocation.test.js shared/__tests__/moneyPlanning.test.js shared/__tests__/spendingPatterns.test.js",
+    "test:receipt-extraction": "node --test supabase/functions/extract-expenses/handler.test.js",
+    "test:reset": "node --test shared/__tests__/resetFinancialData.test.js",
+    "preview": "vite preview",
+    "package:submission": "node scripts/package-submission.mjs"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.117.2",
+    "react": "^19.2.8",
+    "react-dom": "^19.2.8",
+    "react-router": "^8.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.2.18",
+    "@types/react-dom": "^19.2.7",
+    "@vitejs/plugin-react": "^6.1.1",
+    "oxlint": "^1.81.0",
+    "prettier": "3.9.10",
+    "typescript": "~6.0.3",
+    "vite": "^8.3.0"
+  }
+}
